@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Nuzul! 💚 | NCT WISH — WICHU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --stripe-1: #d4f3f7;
+      --stripe-2: #bde9f0;
+      --frame-pink: #f4a4c0;
+      --ink-blue: #2f5b88;
+      --outline-blue: #3b74a8;
+      --btn-blue: #4687bd;
+      --btn-blue-dark: #2f5b88;
+      --pastel-pink: #fde4ed;
+      --pastel-yellow: #fff3a1;
+      --pastel-mint: #cdeef3;
+      --pastel-green: #d8f7d4;
+      --pastel-lav: #e6dcfc;
+      --cream: #fffdf7;
+      --text-main: #2d4c6e;
+      --text-muted: #5b7a9c;
+      --card-bg: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-main);
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--stripe-1),
+        var(--stripe-1) 24px,
+        var(--stripe-2) 24px,
+        var(--stripe-2) 48px
+      );
+      background-size: 68px 68px;
+      animation: bgScroll 18s linear infinite;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      border-left: 10px solid var(--frame-pink);
+      border-right: 10px solid var(--frame-pink);
+    }
+
+    @keyframes bgScroll {
+      0% { background-position: 0 0; }
+      100% { background-position: 68px 68px; }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        border-left: 6px solid var(--frame-pink);
+        border-right: 6px solid var(--frame-pink);
+      }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    /* Floating Y2K sparkles & animated stickers */
+    .float-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .float-item {
+      position: absolute;
+      opacity: 0.8;
+      animation: floatUp 12s linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(108vh) rotate(0deg) scale(0.75); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.85; }
+      100% { transform: translateY(-15vh) rotate(360deg) scale(1.15); opacity: 0; }
+    }
+
+    /* Twinkling background stars */
+    .twinkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      animation: twinkleAnim 2.2s ease-in-out infinite alternate;
+    }
+    @keyframes twinkleAnim {
+      0% { transform: scale(0.7) rotate(-10deg); opacity: 0.35; }
+      100% { transform: scale(1.15) rotate(12deg); opacity: 1; }
+    }
+
+    /* Opening Overlay */
+    #overlay {
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -45deg,
+        #d6f1f5,
+        #d6f1f5 24px,
+        #c6eaf0 24px,
+        #c6eaf0 48px
+      );
+      background-size: 68px 68px;
+      animation: bgScroll 14s linear infinite;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+    #overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .overlay-card {
+      background: linear-gradient(180deg, #fffdf9 0%, #fdeaf2 100%);
+      border: 4px solid var(--outline-blue);
+      border-radius: 32px;
+      padding: 36px 26px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 12px 0 rgba(59, 116, 168, 0.25);
+      position: relative;
+      transform: rotate(-1.5deg);
+      animation: popIn 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes popIn {
+      from { transform: scale(0.8) translateY(25px) rotate(-4deg); opacity: 0; }
+      to { transform: scale(1) translateY(0) rotate(-1.5deg); opacity: 1; }
+    }
+    .wichu-mascot {
+      display: inline-block;
+      animation: wichuBounce 2.1s ease-in-out infinite;
+      margin-bottom: 10px;
+    }
+    @keyframes wichuBounce {
+      0%, 100% { transform: translateY(0) rotate(-4deg) scale(1); }
+      50% { transform: translateY(-12px) rotate(4deg) scale(1.06); }
+    }
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(90deg, #f4a4c0, #ffb8d1);
+      color: #ffffff;
+      border: 2.5px solid var(--outline-blue);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 5px 15px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+      font-family: 'Fredoka', sans-serif;
+      text-shadow: 0 1px 0 rgba(47,91,136,0.4);
+      animation: pulseBadge 2s ease-in-out infinite;
+    }
+    @keyframes pulseBadge {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+    .overlay-card h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2rem;
+      color: var(--ink-blue);
+      margin-bottom: 8px;
+      text-shadow: 2px 2px 0 #ffffff;
+    }
+    .overlay-card p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      line-height: 1.55;
+      margin-bottom: 22px;
+      font-weight: 600;
+    }
+    .btn-primary {
+      background: linear-gradient(180deg, #569ad1 0%, #4687bd 100%);
+      color: #fff;
+      border: 2.5px solid var(--btn-blue-dark);
+      padding: 13px 28px;
+      font-size: 1.04rem;
+      font-weight: 700;
+      font-family: 'Fredoka', sans-serif;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 var(--btn-blue-dark);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 0 var(--btn-blue-dark);
+    }
+    .btn-primary:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--btn-blue-dark);
+    }
+
+    /* Main Container */
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 36px 18px 115px;
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      margin-bottom: 28px;
+      position: relative;
+    }
+    .hero-top-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(90deg, #fff3a1, #fde4ed, #cdeef3);
+      border: 2.5px solid var(--outline-blue);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      font-family: 'Fredoka', sans-serif;
+      color: var(--ink-blue);
+      margin-bottom: 14px;
+      box-shadow: 0 4px 0 rgba(59, 116, 168, 0.2);
+      animation: wiggleTag 3s ease-in-out infinite;
+    }
+    @keyframes wiggleTag {
+      0%, 100% { transform: rotate(-1.5deg); }
+      50% { transform: rotate(1.5deg); }
+    }
+    .hero h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(2.3rem, 6.4vw, 3.35rem);
+      line-height: 1.14;
+      color: var(--ink-blue);
+      text-shadow: 3px 3px 0 #ffffff, 5px 5px 0 rgba(59, 116, 168, 0.18);
+      margin-bottom: 10px;
+    }
+    .hero h1 span {
+      color: #e2789f;
+      display: inline-block;
+      animation: popText 2.4s ease-in-out infinite;
+    }
+    @keyframes popText {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.06) rotate(-2deg); }
+    }
+    .hero p {
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 700;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* Rainbow shooting banner */
+    .wish-ribbon {
+      background: linear-gradient(90deg, #4687bd 0%, #5a9bd4 50%, #4687bd 100%);
+      color: #ffffff;
+      border: 3px solid var(--btn-blue-dark);
+      border-radius: 18px;
+      padding: 12px 20px;
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      box-shadow: 0 5px 0 var(--btn-blue-dark);
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .wish-ribbon::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -60%;
+      width: 40%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent);
+      transform: skewX(-20deg);
+      animation: shineSweep 3.2s infinite;
+    }
+    @keyframes shineSweep {
+      0% { left: -60%; }
+      60%, 100% { left: 130%; }
+    }
+
+    /* Cute GIF Sticker Strip (pure animated SVG stickers!) */
+    .sticker-strip {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .gif-badge {
+      background: #ffffff;
+      border: 3px solid var(--outline-blue);
+      border-radius: 20px;
+      padding: 8px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 0 rgba(59, 116, 168, 0.2);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.84rem;
+      color: var(--ink-blue);
+      transition: transform 0.2s ease;
+    }
+    .gif-badge:nth-child(1) { background: #fff4b8; transform: rotate(-2deg); }
+    .gif-badge:nth-child(2) { background: #fde4ed; transform: rotate(2deg); }
+    .gif-badge:nth-child(3) { background: #e8f8e2; transform: rotate(-1.5deg); }
+    .gif-badge:nth-child(4) { background: #f3e8ff; transform: rotate(1.8deg); }
+    .gif-badge:hover { transform: scale(1.08) rotate(0deg); }
+
+    /* Retro Cute Card */
+    .card {
+      background: var(--card-bg);
+      border: 3.5px solid var(--outline-blue);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: 0 8px 0 rgba(59, 116, 168, 0.18);
+      margin-bottom: 24px;
+      position: relative;
+      transition: transform 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+    }
+    .card-tilt-left { transform: rotate(-0.8deg); }
+    .card-tilt-right { transform: rotate(0.8deg); }
+    .card-tilt-left:hover, .card-tilt-right:hover { transform: rotate(0deg) translateY(-3px); }
+
+    /* Corner animated stickers */
+    .sticker-corner {
+      position: absolute;
+      top: -22px;
+      left: -18px;
+      width: 56px;
+      height: 56px;
+      animation: shootingStarBob 2.6s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .sticker-corner.right {
+      left: auto;
+      right: -18px;
+      animation-delay: 0.7s;
+    }
+    @keyframes shootingStarBob {
+      0%, 100% { transform: translateY(0) rotate(-6deg) scale(1); }
+      50% { transform: translateY(-8px) rotate(6deg) scale(1.08); }
+    }
+
+    /* Ticket tag like "0101 WISH" in screenshot */
+    .ticket-tag {
+      position: absolute;
+      top: -16px;
+      right: 22px;
+      background: #fde4ed;
+      border: 2.5px solid var(--outline-blue);
+      border-radius: 10px;
+      padding: 3px 10px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-blue);
+      transform: rotate(6deg);
+      box-shadow: 0 3px 0 rgba(59, 116, 168, 0.2);
+      z-index: 4;
+    }
+
+    .section-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.4rem;
+      color: var(--ink-blue);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Music Player Card */
+    .player-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .song-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .disc {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: radial-gradient(circle at center, var(--pastel-yellow) 0 22%, #f4a4c0 23% 34%, #3b74a8 35% 48%, #24384d 49% 100%);
+      border: 3px solid var(--outline-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .disc.spinning {
+      animation: spin 3.8s linear infinite;
+    }
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .song-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.24rem;
+      font-weight: 700;
+      color: var(--ink-blue);
+    }
+    .song-artist {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+    .btn-play {
+      background: linear-gradient(180deg, #569ad1 0%, #4687bd 100%);
+      color: #fff;
+      border: 2.5px solid var(--btn-blue-dark);
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--btn-blue-dark);
+      transition: transform 0.15s ease;
+    }
+    .btn-play:hover { transform: translateY(-2px); }
+    .btn-play:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--btn-blue-dark); }
+
+    .progress-wrap { margin-top: 16px; }
+    .progress-bar {
+      width: 100%;
+      height: 12px;
+      background: var(--pastel-mint);
+      border: 2.5px solid var(--outline-blue);
+      border-radius: 999px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #8dd8a8, #fff3a1, #f4a4c0, #9bc9ff);
+      border-radius: 999px;
+      transition: width 0.15s linear;
+    }
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-weight: 700;
+    }
+
+    /* Two-column layout */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 22px;
+      margin-bottom: 24px;
+    }
+    .two-col .card { margin-bottom: 0; }
+    @media (max-width: 700px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .letter-text {
+      font-size: 0.96rem;
+      line-height: 1.8;
+      color: var(--text-main);
+    }
+    .letter-text p { margin-bottom: 12px; }
+    .letter-text p:last-child { margin-bottom: 0; }
+
+    /* Cake */
+    .cake-section {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, #ffffff 0%, #fff7fa 100%);
+    }
+    .cake-subtitle {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+      font-weight: 600;
+    }
+    .cake-wrapper {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      margin-bottom: 16px;
+      transition: transform 0.2s ease;
+    }
+    .cake-wrapper:hover { transform: scale(1.06); }
+    .candles {
+      display: flex;
+      gap: 16px;
+      margin-bottom: -2px;
+      z-index: 2;
+    }
+    .candle {
+      width: 11px;
+      height: 32px;
+      background: repeating-linear-gradient(45deg, #fff, #fff 5px, #f4a4c0 5px, #f4a4c0 10px);
+      border: 2px solid var(--outline-blue);
+      border-radius: 4px 4px 0 0;
+      position: relative;
+    }
+    .flame {
+      position: absolute;
+      top: -21px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 19px;
+      background: radial-gradient(circle at 50% 70%, #fff799 0%, #ffb703 60%, #ff6b35 100%);
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      box-shadow: 0 0 12px rgba(255, 183, 3, 0.9);
+      animation: flicker 0.5s ease-in-out infinite alternate;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    .flame.out {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.1);
+      pointer-events: none;
+    }
+    @keyframes flicker {
+      from { transform: translateX(-50%) scale(1) rotate(-4deg); }
+      to { transform: translateX(-50%) scale(1.1, 0.92) rotate(4deg); }
+    }
+    .cake-top {
+      width: 150px;
+      height: 30px;
+      background: linear-gradient(90deg, #fde4ed, #ffc2d9);
+      border-radius: 14px 14px 6px 6px;
+      border: 3px solid var(--outline-blue);
+      z-index: 1;
+    }
+    .cake-body {
+      width: 170px;
+      height: 54px;
+      background: linear-gradient(90deg, #fff4b8, #ffe885);
+      border-radius: 8px 8px 16px 16px;
+      border: 3px solid var(--outline-blue);
+      border-top: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      color: var(--ink-blue);
+      letter-spacing: 1.5px;
+      font-size: 0.95rem;
+    }
+    .cake-plate {
+      width: 198px;
+      height: 11px;
+      background: #dceef2;
+      border: 2.5px solid var(--outline-blue);
+      border-radius: 999px;
+      margin-top: 2px;
+    }
+    .btn-blow {
+      background: linear-gradient(180deg, #d7f5f9, #bdebf2);
+      color: var(--ink-blue);
+      border: 2.5px solid var(--outline-blue);
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--outline-blue);
+      transition: transform 0.15s ease;
+    }
+    .btn-blow:hover { transform: translateY(-2px); }
+    .btn-blow:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--outline-blue); }
+    .btn-blow.lit-again { background: linear-gradient(180deg, #fff6b8, #ffe77a); }
+    #cake-msg {
+      margin-top: 12px;
+      font-weight: 700;
+      color: var(--ink-blue);
+      min-height: 22px;
+      font-size: 0.92rem;
+    }
+
+    /* 4 Colorful Clickable Boxes (like pastel countdown boxes in screenshot) */
+    .emot-subtitle {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin-top: -8px;
+      margin-bottom: 18px;
+      text-align: center;
+      font-weight: 600;
+    }
+    .emot-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 600px) {
+      .emot-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .emot-card {
+      border: 3px solid var(--outline-blue);
+      border-radius: 24px;
+      padding: 16px 8px 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 0 rgba(59, 116, 168, 0.2);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
+    }
+    .emot-card[data-idx="0"] { background: linear-gradient(180deg, #fff6b8 0%, #ffe88f 100%); }
+    .emot-card[data-idx="1"] { background: linear-gradient(180deg, #fde8f1 0%, #fac8dc 100%); }
+    .emot-card[data-idx="2"] { background: linear-gradient(180deg, #dcf8fa 0%, #b8ecf2 100%); }
+    .emot-card[data-idx="3"] { background: linear-gradient(180deg, #efe6ff 0%, #dcc8ff 100%); }
+
+    .emot-card:hover {
+      transform: translateY(-7px) rotate(-2deg) scale(1.03);
+      box-shadow: 0 11px 0 rgba(59, 116, 168, 0.22);
+    }
+    .emot-card:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(59, 116, 168, 0.22);
+    }
+    .emot-svg {
+      width: 74px;
+      height: 74px;
+      display: block;
+    }
+    .anim-float { animation: cuteFloat 2.4s ease-in-out infinite; }
+    .anim-wiggle { animation: cuteWiggle 2s ease-in-out infinite; }
+    .anim-bounce { animation: cuteBounce 1.9s ease-in-out infinite; }
+    .anim-pulse { animation: cutePulse 1.7s ease-in-out infinite; }
+
+    @keyframes cuteFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+    @keyframes cuteWiggle {
+      0%, 100% { transform: rotate(-7deg); }
+      50% { transform: rotate(7deg); }
+    }
+    @keyframes cuteBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-8px) scale(1.06); }
+    }
+    @keyframes cutePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+    }
+
+    .emot-label {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-blue);
+      background: #ffffff;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 2px solid var(--outline-blue);
+    }
+
+    /* Floating Now Playing Pill */
+    .now-playing-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 50;
+      background: #fffdf7;
+      border: 3px solid var(--pastel-yellow);
+      box-shadow: 0 0 0 2.5px var(--outline-blue), 0 8px 20px rgba(47, 91, 136, 0.22);
+      border-radius: 999px;
+      padding: 7px 16px 7px 9px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      max-width: calc(100% - 32px);
+    }
+    .np-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--pastel-yellow);
+      border: 2px solid var(--outline-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+    .np-icon.spinning {
+      animation: spin 4s linear infinite;
+    }
+    .np-text {
+      line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .np-label {
+      font-size: 0.62rem;
+      font-weight: 800;
+      color: #e2789f;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+    .np-song {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink-blue);
+    }
+    .eq-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 16px;
+      margin-left: 4px;
+    }
+    .eq-bar {
+      width: 3.5px;
+      background: var(--btn-blue);
+      border-radius: 999px;
+      height: 5px;
+      transition: height 0.2s ease;
+    }
+    .now-playing-bar.playing .eq-bar {
+      animation: eqBounce 0.65s ease-in-out infinite alternate;
+    }
+    .now-playing-bar.playing .eq-bar:nth-child(2) { animation-delay: 0.18s; background: #f4a4c0; }
+    .now-playing-bar.playing .eq-bar:nth-child(3) { animation-delay: 0.36s; background: #8dd8a8; }
+    .now-playing-bar.playing .eq-bar:nth-child(4) { animation-delay: 0.52s; background: #ffd166; }
+    @keyframes eqBounce {
+      from { height: 4px; }
+      to { height: 16px; }
+    }
+
+    /* Pop-up Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(47, 91, 136, 0.35);
+      backdrop-filter: blur(5px);
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .modal-box {
+      background: linear-gradient(180deg, #ffffff 0%, #fff4f8 100%);
+      border: 4px solid var(--outline-blue);
+      border-radius: 30px;
+      padding: 28px 24px;
+      max-width: 390px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 10px 0 rgba(59, 116, 168, 0.24);
+      transform: scale(0.84) rotate(-2deg);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-box { transform: scale(1) rotate(0deg); }
+    .modal-art {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 10px;
+      animation: wichuBounce 1.9s ease-in-out infinite;
+    }
+    .modal-box h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.4rem;
+      color: var(--ink-blue);
+      margin-bottom: 10px;
+    }
+    .modal-box p {
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: var(--text-main);
+      margin-bottom: 20px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--ink-blue);
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Twinkling SVG Stars in Background -->
+  <svg class="twinkle" style="top:8%;left:6%;width:34px;animation-delay:0s;" viewBox="0 0 60 60">
+    <path d="M30 4 L37 22 L56 24 L42 36 L46 55 L30 45 L14 55 L18 36 L4 24 L23 22 Z" fill="#fff3a1" stroke="#3b74a8" stroke-width="3" stroke-linejoin="round"/>
+  </svg>
+  <svg class="twinkle" style="top:22%;right:7%;width:28px;animation-delay:0.8s;" viewBox="0 0 60 60">
+    <path d="M30 4 L37 22 L56 24 L42 36 L46 55 L30 45 L14 55 L18 36 L4 24 L23 22 Z" fill="#fde4ed" stroke="#3b74a8" stroke-width="3" stroke-linejoin="round"/>
+  </svg>
+  <svg class="twinkle" style="bottom:20%;left:5%;width:30px;animation-delay:1.4s;" viewBox="0 0 60 60">
+    <path d="M30 4 L37 22 L56 24 L42 36 L46 55 L30 45 L14 55 L18 36 L4 24 L23 22 Z" fill="#cdeef3" stroke="#3b74a8" stroke-width="3" stroke-linejoin="round"/>
+  </svg>
+
+  <div class="float-bg" aria-hidden="true">
+    <span class="float-item" style="left: 5%; animation-delay: 0s; font-size: 1.4rem;">⭐</span>
+    <span class="float-item" style="left: 18%; animation-delay: 2.1s; font-size: 1.35rem;">✨</span>
+    <span class="float-item" style="left: 33%; animation-delay: 4.5s; font-size: 1.4rem;">🎀</span>
+    <span class="float-item" style="left: 52%; animation-delay: 1.2s; font-size: 1.4rem;">💖</span>
+    <span class="float-item" style="left: 70%; animation-delay: 3.3s; font-size: 1.35rem;">🪽</span>
+    <span class="float-item" style="left: 87%; animation-delay: 5.1s; font-size: 1.4rem;">💚</span>
+    <span class="float-item" style="left: 93%; animation-delay: 7s; font-size: 1.25rem;">🌈</span>
+  </div>
+
+  <!-- Opening Overlay -->
+  <div id="overlay">
+    <div class="overlay-card">
+      <svg class="sticker-corner" viewBox="0 0 90 60" xmlns="http://www.w3.org/2000/svg">
+        <path d="M30 34 Q55 24 85 38" stroke="#f4a4c0" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <path d="M30 38 Q55 28 85 42" stroke="#fff3a1" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <path d="M30 42 Q55 32 85 46" stroke="#9adcf5" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <path d="M26 10 L32 23 L46 25 L35 34 L38 48 L26 40 L14 48 L17 34 L6 25 L20 23 Z" fill="#fff3a1" stroke="#3b74a8" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+      <div class="wichu-mascot">
+        <svg width="104" height="104" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="22" cy="64" rx="16" ry="9" transform="rotate(-22 22 64)" fill="#ffffff" stroke="#3b74a8" stroke-width="3"/>
+          <ellipse cx="98" cy="64" rx="16" ry="9" transform="rotate(22 98 64)" fill="#ffffff" stroke="#3b74a8" stroke-width="3"/>
+          <path d="M60 12 L73 41 L104 44 L80 65 L87 96 L60 79 L33 96 L40 65 L16 44 L47 41 Z" fill="#fde4ed" stroke="#3b74a8" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M54 16 L60 4 L66 16 Z" fill="#fff3a1" stroke="#3b74a8" stroke-width="2.5" stroke-linejoin="round"/>
+          <ellipse cx="44" cy="66" rx="6" ry="4" fill="#f4a4c0"/>
+          <ellipse cx="76" cy="66" rx="6" ry="4" fill="#f4a4c0"/>
+          <circle cx="49" cy="57" r="4.5" fill="#2f5b88"/>
+          <circle cx="71" cy="57" r="4.5" fill="#2f5b88"/>
+          <circle cx="47.5" cy="55.5" r="1.5" fill="#ffffff"/>
+          <circle cx="69.5" cy="55.5" r="1.5" fill="#ffffff"/>
+          <path d="M54 65 Q60 71 66 65" stroke="#2f5b88" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="pill-badge">★ NCT WISH — WICHU ★</div>
+      <h1>Happy Birthday, Nuzul!</h1>
+      <p>Ada surat ulang tahun sama wish buat Nuzul 🫰</p>
+      <button class="btn-primary" id="btn-open">Buka Kado &amp; Putar Lagu 🎵</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <header class="hero">
+      <div class="hero-top-tag">💚 NCT WISH — WICHU EDITION ✨</div>
+      <h1>Happy Birthday,<br><span>Nuzul!</span> 🎉</h1>
+      <p>Ada surat ulang tahun sama wish buat Nuzul 🫰</p>
+    </header>
+
+    <!-- Cute Animated Sticker Strip (GIF-like looping animations) -->
+    <div class="sticker-strip">
+      <div class="gif-badge">
+        <span class="anim-wiggle" style="display:inline-block;font-size:1.25rem;">🌟</span>
+        <span>Shining Star!</span>
+      </div>
+      <div class="gif-badge">
+        <span class="anim-pulse" style="display:inline-block;font-size:1.25rem;">🎀</span>
+        <span>Make a Wish!</span>
+      </div>
+      <div class="gif-badge">
+        <span class="anim-bounce" style="display:inline-block;font-size:1.25rem;">💚</span>
+        <span>Good Vibes Only</span>
+      </div>
+      <div class="gif-badge">
+        <span class="anim-float" style="display:inline-block;font-size:1.25rem;">🪽</span>
+        <span>Happy Day!</span>
+      </div>
+    </div>
+
+    <div class="wish-ribbon">★ THE SWEETEST WISH FOR NUZUL ★</div>
+
+    <!-- Music Player Card -->
+    <section class="card card-tilt-left">
+      <svg class="sticker-corner" viewBox="0 0 90 60" xmlns="http://www.w3.org/2000/svg">
+        <path d="M30 34 Q55 24 85 38" stroke="#f4a4c0" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <path d="M30 38 Q55 28 85 42" stroke="#fff3a1" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <path d="M30 42 Q55 32 85 46" stroke="#9adcf5" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <path d="M26 10 L32 23 L46 25 L35 34 L38 48 L26 40 L14 48 L17 34 L6 25 L20 23 Z" fill="#fff3a1" stroke="#3b74a8" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+      <div class="ticket-tag">0101 WISH</div>
+      <div class="player-header">
+        <div class="song-info">
+          <div class="disc" id="disc">⭐</div>
+          <div>
+            <div class="song-title">Boy Meets Girl</div>
+            <div class="song-artist">NCT WISH</div>
+          </div>
+        </div>
+        <button class="btn-play" id="btn-play">▶️ Play</button>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="time-row">
+          <span id="time-current">0:00</span>
+          <span id="time-duration">0:00</span>
+        </div>
+      </div>
+      <audio id="bg-audio" src="Boy Meets Girl - NCT WISH.mp3" preload="auto" autoplay loop></audio>
+    </section>
+
+    <!-- Two Column: Letter + Cake -->
+    <div class="two-col">
+      <section class="card">
+        <h2 class="section-title">💌 Surat buat Nuzul</h2>
+        <div class="letter-text">
+          <p>Selamat ulang tahun, Nuzul! 🎉 Semoga hari ini dan hari-hari ke depannya selalu dipenuhi tawa, kabar baik, dan hal-hal manis yang bikin kamu bahagia terus ya, Zul!</p>
+          <p>Terima kasih sudah jadi teman yang baik, cheerful, dan selalu meluangkan waktu untuk berkomunikasi. Di usia yang baru ini, aku berdoa semoga kamu selalu diberi sehat selalu, kebahagian, dan juga langkah yang dipermudah di setiap urusan.</p>
+          <p>Once again, Happy Birthday, Nuzul! Wishing you a day filled with love, laughter, and unforgettable memories. Thank you for always bringing so much positivity and warmth into the lives of everyone around you. May this new chapter bring you endless happiness, good health, and great success in everything you do. Enjoy your special day!</p>
+        </div>
+      </section>
+
+      <section class="card cake-section card-tilt-right">
+        <h2 class="section-title" style="justify-content: center;">🎂 Kue Ulang Tahun</h2>
+        <p class="cake-subtitle">Make a wish dulu dalam hati, lalu tiup lilinnya!</p>
+
+        <div class="cake-wrapper" id="cake-wrapper" title="Klik untuk meniup lilin">
+          <div class="candles">
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+            <div class="candle"><div class="flame"></div></div>
+          </div>
+          <div class="cake-top"></div>
+          <div class="cake-body">NUZUL</div>
+          <div class="cake-plate"></div>
+        </div>
+        <button class="btn-blow" id="btn-blow">💨 Tekan untuk meniup lilin</button>
+        <div id="cake-msg"></div>
+      </section>
+    </div>
+
+    <!-- 4 Colorful Clickable Boxes -->
+    <section class="card">
+      <svg class="sticker-corner right" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+        <path d="M30 6 L37 22 L54 24 L41 36 L45 53 L30 44 L15 53 L19 36 L6 24 L23 22 Z" fill="#cdeef3" stroke="#3b74a8" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+      <h2 class="section-title" style="justify-content: center;">🎁 Klik gambar lucu buat baca pesan!</h2>
+      <p class="emot-subtitle">Ada 4 kejutan kecil khusus buat Nuzul, yuk klik satu per satu 👇</p>
+      <div class="emot-grid">
+        <button class="emot-card" type="button" data-idx="0">
+          <svg class="emot-svg anim-float" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="18" cy="54" rx="11" ry="6" transform="rotate(-20 18 54)" fill="#ffffff" stroke="#3b74a8" stroke-width="2.5"/>
+            <ellipse cx="82" cy="54" rx="11" ry="6" transform="rotate(20 82 54)" fill="#ffffff" stroke="#3b74a8" stroke-width="2.5"/>
+            <path d="M50 12 L61 36 L87 39 L67 57 L73 83 L50 69 L27 83 L33 57 L13 39 L39 36 Z" fill="#a8edb5" stroke="#3b74a8" stroke-width="3.5" stroke-linejoin="round"/>
+            <ellipse cx="37" cy="56" rx="4.5" ry="3" fill="#f4a4c0"/>
+            <ellipse cx="63" cy="56" rx="4.5" ry="3" fill="#f4a4c0"/>
+            <circle cx="41" cy="48" r="3.5" fill="#2f5b88"/>
+            <circle cx="59" cy="48" r="3.5" fill="#2f5b88"/>
+            <path d="M45 55 Q50 60 55 55" stroke="#2f5b88" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+          </svg>
+          <span class="emot-label">Klik aku!</span>
+        </button>
+
+        <button class="emot-card" type="button" data-idx="1">
+          <svg class="emot-svg anim-wiggle" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="14" cy="48" rx="9" ry="5" transform="rotate(-20 14 48)" fill="#ffffff" stroke="#3b74a8" stroke-width="2.5"/>
+            <ellipse cx="86" cy="48" rx="9" ry="5" transform="rotate(20 86 48)" fill="#ffffff" stroke="#3b74a8" stroke-width="2.5"/>
+            <rect x="18" y="30" width="64" height="44" rx="10" fill="#fde4ed" stroke="#3b74a8" stroke-width="3.5"/>
+            <path d="M20 33 L50 56 L80 33" fill="none" stroke="#3b74a8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M50 48 C46 42 39 44 39 50 C39 56 50 63 50 63 C50 63 61 56 61 50 C61 44 54 42 50 48 Z" fill="#f48fb1" stroke="#3b74a8" stroke-width="2.2"/>
+          </svg>
+          <span class="emot-label">Klik aku!</span>
+        </button>
+
+        <button class="emot-card" type="button" data-idx="2">
+          <svg class="emot-svg anim-bounce" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="31" cy="30" r="10" fill="#ffd9a0" stroke="#3b74a8" stroke-width="3.5"/>
+            <circle cx="69" cy="30" r="10" fill="#ffd9a0" stroke="#3b74a8" stroke-width="3.5"/>
+            <circle cx="31" cy="30" r="5" fill="#f4a4c0"/>
+            <circle cx="69" cy="30" r="5" fill="#f4a4c0"/>
+            <ellipse cx="50" cy="54" rx="28" ry="25" fill="#ffe1b0" stroke="#3b74a8" stroke-width="3.5"/>
+            <circle cx="40" cy="49" r="3.4" fill="#2f5b88"/>
+            <circle cx="60" cy="49" r="3.4" fill="#2f5b88"/>
+            <ellipse cx="32" cy="56" rx="4.5" ry="2.8" fill="#f4a4c0"/>
+            <ellipse cx="68" cy="56" rx="4.5" ry="2.8" fill="#f4a4c0"/>
+            <path d="M46 55 Q50 59 54 55" stroke="#2f5b88" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path d="M50 66 C45 60 37 62 37 69 C37 76 50 84 50 84 C50 84 63 76 63 69 C63 62 55 60 50 66 Z" fill="#8dd8a8" stroke="#3b74a8" stroke-width="2.8"/>
+          </svg>
+          <span class="emot-label">Klik aku!</span>
+        </button>
+
+        <button class="emot-card" type="button" data-idx="3">
+          <svg class="emot-svg anim-pulse" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 14 C62 28 78 34 78 56 C78 74 65 84 50 84 C35 84 22 74 22 56 C22 36 36 28 42 18 C43 24 47 26 50 14 Z" fill="#ff9e7d" stroke="#3b74a8" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M50 80 C28 66 26 48 36 40 C43 35 48 40 50 45 C52 40 57 35 64 40 C74 48 72 66 50 80 Z" fill="#f4a4c0" stroke="#3b74a8" stroke-width="2.5"/>
+            <circle cx="42" cy="56" r="3" fill="#2f5b88"/>
+            <circle cx="58" cy="56" r="3" fill="#2f5b88"/>
+            <path d="M46 63 Q50 67 54 63" stroke="#2f5b88" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          </svg>
+          <span class="emot-label">Klik aku!</span>
+        </button>
+      </div>
+    </section>
+
+    <footer>Made with 💚 for Nuzul's Birthday</footer>
+  </main>
+
+  <!-- Floating Now Playing Pill -->
+  <div class="now-playing-bar" id="np-bar" title="Klik untuk Play / Pause">
+    <div class="np-icon" id="np-icon">★</div>
+    <div class="np-text">
+      <div class="np-label">NOW PLAYING</div>
+      <div class="np-song">Boy Meets Girl — NCT WISH</div>
+    </div>
+    <div class="eq-bars" aria-hidden="true">
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+      <span class="eq-bar"></span>
+    </div>
+  </div>
+
+  <!-- Pop-up Modal -->
+  <div class="modal-backdrop" id="msg-modal">
+    <div class="modal-box">
+      <div class="modal-art" id="modal-art"></div>
+      <h3 id="modal-title">Judul</h3>
+      <p id="modal-body">Pesan</p>
+      <button class="btn-primary" id="btn-close-modal">Aamiin!</button>
+    </div>
+  </div>
+
+  <script>
+    const overlay = document.getElementById('overlay');
+    const btnOpen = document.getElementById('btn-open');
+    const audio = document.getElementById('bg-audio');
+    const btnPlay = document.getElementById('btn-play');
+    const npBar = document.getElementById('np-bar');
+    const npIcon = document.getElementById('np-icon');
+    const disc = document.getElementById('disc');
+    const progressBar = document.getElementById('progress-bar');
+    const progressFill = document.getElementById('progress-fill');
+    const timeCurrent = document.getElementById('time-current');
+    const timeDuration = document.getElementById('time-duration');
+
+    const cakeWrapper = document.getElementById('cake-wrapper');
+    const btnBlow = document.getElementById('btn-blow');
+    const flames = document.querySelectorAll('.flame');
+    const cakeMsg = document.getElementById('cake-msg');
+    let candlesLit = true;
+
+    function formatTime(sec) {
+      if (!Number.isFinite(sec)) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function updatePlayUI(isPlaying) {
+      if (isPlaying) {
+        btnPlay.textContent = '⏸️ Pause';
+        disc.classList.add('spinning');
+        npBar.classList.add('playing');
+        npIcon.classList.add('spinning');
+      } else {
+        btnPlay.textContent = '▶️ Play';
+        disc.classList.remove('spinning');
+        npBar.classList.remove('playing');
+        npIcon.classList.remove('spinning');
+      }
+    }
+
+    async function tryAutoPlay() {
+      try {
+        await audio.play();
+        updatePlayUI(true);
+      } catch (err) {
+        updatePlayUI(false);
+      }
+    }
+
+    async function toggleAudio() {
+      try {
+        if (audio.paused) {
+          await audio.play();
+          updatePlayUI(true);
+        } else {
+          audio.pause();
+          updatePlayUI(false);
+        }
+      } catch (err) {
+        updatePlayUI(false);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', tryAutoPlay);
+    document.addEventListener('click', function unlockAudio() {
+      if (audio.paused) tryAutoPlay();
+      document.removeEventListener('click', unlockAudio);
+    }, { once: true });
+
+    btnOpen.addEventListener('click', async () => {
+      overlay.classList.add('hidden');
+      launchConfetti(160);
+      await tryAutoPlay();
+    });
+
+    btnPlay.addEventListener('click', toggleAudio);
+    npBar.addEventListener('click', toggleAudio);
+
+    audio.addEventListener('loadedmetadata', () => {
+      timeDuration.textContent = formatTime(audio.duration);
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      if (audio.duration) {
+        const pct = (audio.currentTime / audio.duration) * 100;
+        progressFill.style.width = `${pct}%`;
+        timeCurrent.textContent = formatTime(audio.currentTime);
+      }
+    });
+
+    progressBar.addEventListener('click', (e) => {
+      if (!audio.duration) return;
+      const rect = progressBar.getBoundingClientRect();
+      const pct = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1);
+      audio.currentTime = pct * audio.duration;
+    });
+
+    function toggleCandles() {
+      candlesLit = !candlesLit;
+      flames.forEach(f => f.classList.toggle('out', !candlesLit));
+      if (!candlesLit) {
+        btnBlow.textContent = '🔥 Nyalakan lagi lilinnya';
+        btnBlow.classList.add('lit-again');
+        cakeMsg.textContent = 'Yeay! Semoga semua wish Nuzul terkabul ya! ✨💚';
+        launchConfetti(140);
+      } else {
+        btnBlow.textContent = '💨 Tekan untuk meniup lilin';
+        btnBlow.classList.remove('lit-again');
+        cakeMsg.textContent = '';
+      }
+    }
+
+    btnBlow.addEventListener('click', toggleCandles);
+    cakeWrapper.addEventListener('click', toggleCandles);
+
+    const secretMessages = [
+      {
+        title: 'Good Vibes & Sehat Selalu!',
+        body: 'Semoga Nuzul selalu sehat, bahagia terus, dan hari-harinya selalu dipenuhi energi positive! 💖'
+      },
+      {
+        title: 'Semua Impian Terkabul!',
+        body: 'Apa pun yang lagi Nuzul doakan dan usahakan diam-diam, semoga satu per satu terwujud dengan cara terbaiknya! ✨'
+      },
+      {
+        title: 'Makasih Udah Jadi Teman Baik!',
+        body: 'Tetap jadi Nuzul yang cheerful, hangat, dan baik hati ya! Senang banget bisa kenal dan temenan sama Nuzul. 🫰'
+      },
+      {
+        title: 'Jodoh Terbaik buat Nuzul!',
+        body: 'Semoga Nuzul ketemu jodoh yang cheerful seperti Nuzul, plus baik jg seperti Nuzul ❤️‍🔥✨️'
+      }
+    ];
+
+    const msgModal = document.getElementById('msg-modal');
+    const modalArt = document.getElementById('modal-art');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+    const btnCloseModal = document.getElementById('btn-close-modal');
+
+    document.querySelectorAll('.emot-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.idx);
+        const item = secretMessages[idx];
+        const svgClone = btn.querySelector('svg').cloneNode(true);
+        svgClone.style.width = '100%';
+        svgClone.style.height = '100%';
+        modalArt.innerHTML = '';
+        modalArt.appendChild(svgClone);
+        modalTitle.textContent = item.title;
+        modalBody.textContent = item.body;
+        msgModal.classList.add('open');
+        launchConfetti(90);
+      });
+    });
+
+    btnCloseModal.addEventListener('click', () => msgModal.classList.remove('open'));
+    msgModal.addEventListener('click', (e) => {
+      if (e.target === msgModal) msgModal.classList.remove('open');
+    });
+
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let confettiPieces = [];
+    let animId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const colors = ['#f4a4c0', '#fff3a1', '#8dd8a8', '#74c0fc', '#d5c6ff', '#ff9e7d'];
+
+    function launchConfetti(count = 100) {
+      for (let i = 0; i < count; i++) {
+        confettiPieces.push({
+          x: Math.random() * canvas.width,
+          y: -20 - Math.random() * 140,
+          w: 6 + Math.random() * 7,
+          h: 8 + Math.random() * 9,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          vx: (Math.random() - 0.5) * 4,
+          vy: 2.8 + Math.random() * 4.2,
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 12
+        });
+      }
+      if (!animId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiPieces = confettiPieces.filter(p => p.y < canvas.height + 30);
+      confettiPieces.forEach(p => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rot += p.vrot;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rot * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      if (confettiPieces.length > 0) {
+        animId = requestAnimationFrame(animateConfetti);
+      } else {
+        animId = null;
+      }
+    }
+  </script>
+</body>
+</html>
